@@ -1,0 +1,102 @@
+<!--pages/index/index.wxml - 古风界面-->
+<view class="page-container">
+  <image class="bg-image" src="/images/bg.jpg" mode="aspectFill"></image>
+  <view class="content-layer">
+
+  <!-- 顶部卷轴标题 -->
+  <view class="header">
+    <view class="header-ornament">❋</view>
+    <text class="header-title">AI古诗批改助手</text>
+    <text class="header-divider">—— 苏轼词作专项 ——</text>
+    <text class="header-sub">江城子 · 卜算子 · 定风波</text>
+    <view class="header-ornament">❋</view>
+  </view>
+
+  <!-- 图片上传区域 -->
+  <view class="section-card">
+    <view class="section-title">
+      <text class="section-icon">📜</text>
+      <text class="section-label">试卷图片</text>
+    </view>
+
+    <view class="upload-area" wx:if="{{!imageUrl}}" bindtap="chooseImage">
+      <view class="upload-deco-top">╌╌╌╌╌╌╌╌╌</view>
+      <view class="upload-icon-box">
+        <text class="upload-icon">🖌</text>
+        <text class="upload-icon-sub">拾卷</text>
+      </view>
+      <text class="upload-text">拍照或从相册选择试卷</text>
+      <text class="upload-hint">点击此处上传手写试卷图片</text>
+      <view class="upload-deco-bottom">╌╌╌╌╌╌╌╌╌</view>
+    </view>
+
+    <view class="preview-area" wx:if="{{imageUrl}}">
+      <image class="preview-image" src="{{imageUrl}}" mode="widthFix" bindtap="chooseImage"></image>
+      <text class="preview-hint">🖋 点击可重新选卷</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="btn-group" wx:if="{{imageUrl && !loading && !result}}">
+    <view class="btn-ancient" bindtap="startCorrect">
+      <text class="btn-deco-left">◇</text>
+      <text class="btn-text">开 卷 批 改</text>
+      <text class="btn-deco-right">◇</text>
+    </view>
+  </view>
+  <view class="btn-group" wx:if="{{result}}">
+    <view class="btn-ancient btn-retry" bindtap="resetAll">
+      <text class="btn-deco-left">◇</text>
+      <text class="btn-text">重 新 批 改</text>
+      <text class="btn-deco-right">◇</text>
+    </view>
+  </view>
+
+  <!-- Loading状态 -->
+  <view class="loading-mask" wx:if="{{loading}}">
+    <view class="loading-card">
+      <view class="loading-seal">
+        <view class="seal-ring"></view>
+        <text class="seal-text">批</text>
+      </view>
+      <text class="loading-text">{{loadingText}}</text>
+      <text class="loading-hint" wx:if="{{step === 1}}">正在辨识手书，请稍候...</text>
+      <text class="loading-hint" wx:if="{{step === 2}}">先生正在批阅卷面，请稍候...</text>
+    </view>
+  </view>
+
+  <!-- 手写文字提取结果 -->
+  <view class="section-card" wx:if="{{ocrText}}">
+    <view class="section-title">
+      <text class="section-icon">📖</text>
+      <text class="section-label">手写文字提取</text>
+    </view>
+    <view class="result-box ocr-box">
+      <view class="result-scroll">
+        <text class="result-text" user-select>{{ocrText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- AI批改结果 -->
+  <view class="section-card" wx:if="{{result}}">
+    <view class="section-title">
+      <text class="section-icon">✍</text>
+      <text class="section-label">AI批改结果</text>
+    </view>
+    <view class="result-box correct-box">
+      <view class="result-scroll">
+        <text class="result-text" user-select>{{result}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部落款 -->
+  <view class="footer">
+    <text class="footer-deco">⟡</text>
+    <text class="footer-text">豆包火山方舟 · 智能批阅</text>
+    <text class="footer-deco">⟡</text>
+  </view>
+
+  </view><!-- content-layer end -->
+</view>

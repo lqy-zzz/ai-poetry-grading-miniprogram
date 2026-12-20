@@ -1,0 +1,357 @@
+/* pages/index/index.wxss - 古风主题 */
+
+.page-container {
+  min-height: 100vh;
+  padding: 0;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.content-layer {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 30rpx;
+  box-sizing: border-box;
+  background: rgba(245, 240, 232, 0.78);
+}
+
+/* ===== 顶部卷轴标题 ===== */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50rpx 0 36rpx;
+  position: relative;
+}
+
+.header::before,
+.header::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 480rpx;
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent, #C4A87C, transparent);
+}
+
+.header::before { top: 36rpx; }
+.header::after { bottom: 12rpx; }
+
+.header-ornament {
+  font-size: 20rpx;
+  color: #C4A87C;
+  margin: 8rpx 0;
+}
+
+.header-title {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #5B3A29;
+  letter-spacing: 12rpx;
+  margin: 16rpx 0 8rpx;
+  text-shadow: 2rpx 2rpx 4rpx rgba(91, 58, 41, 0.1);
+}
+
+.header-divider {
+  font-size: 24rpx;
+  color: #A0876C;
+  letter-spacing: 4rpx;
+  margin-top: 8rpx;
+}
+
+.header-sub {
+  font-size: 22rpx;
+  color: #B8A08A;
+  letter-spacing: 6rpx;
+  margin-top: 6rpx;
+}
+
+/* ===== 通用卡片 ===== */
+.section-card {
+  background: linear-gradient(135deg, #FFFEF9 0%, #FBF6EE 100%);
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin-bottom: 28rpx;
+  border: 1rpx solid #E8DCC8;
+  box-shadow: 0 4rpx 16rpx rgba(91, 58, 41, 0.06);
+  position: relative;
+}
+
+.section-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4rpx;
+  background: linear-gradient(90deg, transparent, #C4A87C, transparent);
+  border-radius: 16rpx 16rpx 0 0;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #5B3A29;
+  margin-bottom: 24rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #E8DCC8;
+}
+
+.section-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.section-label {
+  letter-spacing: 4rpx;
+}
+
+/* ===== 上传区域 ===== */
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 380rpx;
+  border: 2rpx dashed #C4A87C;
+  border-radius: 12rpx;
+  background: linear-gradient(180deg, #FFFDF7 0%, #F8F1E3 100%);
+  position: relative;
+}
+
+.upload-deco-top,
+.upload-deco-bottom {
+  font-size: 20rpx;
+  color: #D4C4A8;
+  letter-spacing: 8rpx;
+  position: absolute;
+}
+
+.upload-deco-top { top: 24rpx; }
+.upload-deco-bottom { bottom: 24rpx; }
+
+.upload-icon-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.upload-icon {
+  font-size: 72rpx;
+  margin-bottom: 4rpx;
+}
+
+.upload-icon-sub {
+  font-size: 24rpx;
+  color: #8B6F4E;
+  letter-spacing: 8rpx;
+  margin-top: 4rpx;
+}
+
+.upload-text {
+  font-size: 28rpx;
+  color: #8B6F4E;
+  font-weight: 500;
+  letter-spacing: 2rpx;
+}
+
+.upload-hint {
+  font-size: 22rpx;
+  color: #B8A08A;
+  margin-top: 12rpx;
+  letter-spacing: 1rpx;
+}
+
+/* ===== 图片预览 ===== */
+.preview-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.preview-image {
+  width: 100%;
+  border-radius: 8rpx;
+  border: 1rpx solid #E8DCC8;
+  max-height: 600rpx;
+}
+
+.preview-hint {
+  font-size: 22rpx;
+  color: #B8A08A;
+  margin-top: 16rpx;
+  letter-spacing: 2rpx;
+}
+
+/* ===== 古风按钮 ===== */
+.btn-group {
+  margin-bottom: 28rpx;
+}
+
+.btn-ancient {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+  border-radius: 48rpx;
+  background: linear-gradient(135deg, #7B5B3A 0%, #5B3A29 50%, #7B5B3A 100%);
+  box-shadow: 0 8rpx 24rpx rgba(91, 58, 41, 0.3), inset 0 1rpx 0 rgba(255,255,255,0.1);
+  border: 1rpx solid #8B6F4E;
+}
+
+.btn-ancient:active {
+  background: linear-gradient(135deg, #5B3A29 0%, #4A2E20 50%, #5B3A29 100%);
+  box-shadow: 0 4rpx 12rpx rgba(91, 58, 41, 0.2);
+  transform: scale(0.98);
+}
+
+.btn-retry {
+  background: linear-gradient(135deg, #8B6F4E 0%, #6B4F2E 50%, #8B6F4E 100%);
+}
+
+.btn-text {
+  font-size: 34rpx;
+  color: #FFF8EE;
+  font-weight: 600;
+  letter-spacing: 8rpx;
+  margin: 0 20rpx;
+  text-shadow: 1rpx 1rpx 2rpx rgba(0,0,0,0.2);
+}
+
+.btn-deco-left,
+.btn-deco-right {
+  font-size: 20rpx;
+  color: #D4B896;
+}
+
+/* ===== Loading ===== */
+.loading-mask {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50rpx 0;
+}
+
+.loading-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #FFFEF9, #FBF6EE);
+  border-radius: 20rpx;
+  padding: 50rpx 70rpx;
+  border: 1rpx solid #E8DCC8;
+  box-shadow: 0 8rpx 30rpx rgba(91, 58, 41, 0.1);
+}
+
+.loading-seal {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 24rpx;
+}
+
+.seal-ring {
+  position: absolute;
+  width: 80rpx;
+  height: 80rpx;
+  border: 4rpx solid #C4463A;
+  border-radius: 50%;
+  animation: seal-pulse 1.5s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+@keyframes seal-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.15); opacity: 0.3; }
+  100% { transform: scale(1); opacity: 0.6; }
+}
+
+.seal-text {
+  font-size: 36rpx;
+  color: #C4463A;
+  font-weight: 700;
+}
+
+.loading-text {
+  font-size: 30rpx;
+  color: #5B3A29;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.loading-hint {
+  font-size: 24rpx;
+  color: #A0876C;
+  margin-top: 12rpx;
+  letter-spacing: 1rpx;
+}
+
+/* ===== 结果展示 ===== */
+.result-box {
+  border-radius: 8rpx;
+  padding: 28rpx;
+  border-left: 6rpx solid #C4A87C;
+  background: linear-gradient(135deg, #FFFDF7, #F8F1E3);
+  position: relative;
+}
+
+.ocr-box {
+  border-left-color: #6B8E5A;
+  background: linear-gradient(135deg, #F8FBF5, #EFF5E8);
+}
+
+.correct-box {
+  border-left-color: #C4463A;
+  background: linear-gradient(135deg, #FFF8F6, #FBF0EC);
+}
+
+.result-scroll {
+  max-height: 800rpx;
+  overflow-y: auto;
+}
+
+.result-text {
+  font-size: 28rpx;
+  line-height: 1.9;
+  color: #4A3728;
+  word-break: break-all;
+  white-space: pre-wrap;
+  letter-spacing: 1rpx;
+}
+
+/* ===== 底部落款 ===== */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50rpx 0 70rpx;
+  gap: 16rpx;
+}
+
+.footer-deco {
+  font-size: 16rpx;
+  color: #C4A87C;
+}
+
+.footer-text {
+  font-size: 22rpx;
+  color: #B8A08A;
+  letter-spacing: 2rpx;
+}

@@ -1,0 +1,9 @@
+{
+  "name": "correct",
+  "version": "1.0.0",
+  "description": "豆包AI古诗批改云函数",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}
